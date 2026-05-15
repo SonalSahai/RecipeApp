@@ -11,4 +11,9 @@ interface MealApi {
     suspend fun searchMeals(
         @Query("s") query: String
     ): Response<MealResponse>
+
+    @GET("lookup.php")
+    suspend fun getMealDetails(
+        @Query("i") id: String
+    ): Response<MealResponse>
 }

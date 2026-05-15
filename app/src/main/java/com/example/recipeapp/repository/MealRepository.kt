@@ -6,4 +6,7 @@ class MealRepository {
 
     suspend fun searchMeals(query: String) =
         RetrofitInstance.api.searchMeals(query)
+
+    suspend fun getMealDetails(id: String) =
+        RetrofitInstance.api.getMealDetails(id)
 }

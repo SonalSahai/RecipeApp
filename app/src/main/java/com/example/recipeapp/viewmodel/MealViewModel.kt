@@ -16,7 +16,10 @@ class MealViewModel : ViewModel() {
 
     val meals = mutableStateOf<List<Meal>>(emptyList())
 
+
     val searchQuery = MutableStateFlow("")
+
+    val selectedMeal = mutableStateOf<Meal?>(null)
 
     init {
 
@@ -55,4 +58,25 @@ class MealViewModel : ViewModel() {
             }
         }
     }
+    fun fetchMealDetails(id: String) {
+
+        viewModelScope.launch {
+
+            try {
+
+                val response = repository.getMealDetails(id)
+
+                if(response.isSuccessful) {
+
+                    selectedMeal.value =
+                        response.body()?.meals?.firstOrNull()
+                }
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+            }
+        }
+    }
+
 }
